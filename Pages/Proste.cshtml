@@ -1,0 +1,60 @@
+﻿@page
+@model ProjektRazor.Pages.ProsteModel
+@{
+    ViewData["Title"] = "Liczby proste";
+}
+<h2> Liczby proste w zakresie</h2>
+<form method="post" onsubmit="return validateForm()">
+    <input type="number" id="start" name="start" placeholder="Od" required />
+    <br /><br />
+    <input type="number" id="end" name="end" placeholder="Do" required />
+    <br /><br />
+    <button type="submit">Generuj</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+@if (Model.LiczbyPierwsze != null && Model.LiczbyPierwsze.Count > 0)
+{
+    <h3>Wynik:</h3>
+    <p>
+        @foreach (var n in Model.LiczbyPierwsze)
+        {
+            @n <text> </text>
+        }
+    </p>
+}
+
+<script>
+    function validateForm() 
+    {
+        const start = parseInt(document.getElementById("start").value);
+        const end = parseInt(document.getElementById("end").value);
+        const error = document.getElementById("error");
+
+        error.innerText = "";
+
+        if (isNaN(start) || isNaN(end)) 
+        {
+            error.innerText = "Podaj obie liczby!";
+            return false;
+        }
+
+        if (start < 0 || end < 0) 
+        {
+            error.innerText = "Liczby muszą być dodatnie!";
+            return false;
+        }
+
+        if (start > end) 
+        {
+            error.innerText = "Liczba 'Od' nie może być większa niż 'Do'!";
+            return false;
+        }
+
+        return true;
+    }
+</script>
+
+
+

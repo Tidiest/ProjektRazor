@@ -1,0 +1,27 @@
+﻿@page
+@model ProjektRazor.Pages.NwdModel
+@{
+    ViewData["Title"] = "NWD";
+}
+
+<h2>Oblicz NWD dwóch liczb</h2>
+
+<form method="post">
+    <input type="number" name="a" placeholder="Liczba 1:"  required /><br /><br />
+
+    <input type="number" name="b" placeholder="Liczba 2:"  required /><br /><br />
+
+    <label>Metoda:</label><br />
+    <select name="metoda">
+        <option value="iter">Iteracyjnie</option>
+        <option value="rek">Rekurencyjnie</option>
+    </select><br /><br />
+
+    <button type="submit">Oblicz NWD</button>
+</form>
+
+@if (Model.Wynik != -1)
+{
+    <h3>Wynik: @Model.Wynik</h3>
+    <p>Użyto metody: @Model.Metoda</p>
+}
